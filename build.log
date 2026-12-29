@@ -1,0 +1,3 @@
+build-tools /usr/local/lib/android/sdk/build-tools/37.0.0
+Note: src/vn/canhbao/camera/AlertService.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
