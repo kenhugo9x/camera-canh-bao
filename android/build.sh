@@ -2,7 +2,7 @@
 # Tạo APK chưa ký bằng Android SDK có sẵn trên GitHub Actions
 set -euo pipefail
 cd "$(dirname "$0")"
-BT="$ANDROID_HOME/build-tools/34.0.0"; JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"; echo "build-tools $BT"; JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 rm -rf out && mkdir -p out/assets out/res/drawable out/classes out/dex
 cp ../index.html ../core.js ../app.js android.js out/assets/
 sed -i 's#<script src="app.js"></script>#&<script src="android.js"></script>#' out/assets/index.html
