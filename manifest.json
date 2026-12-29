@@ -1,1 +1,1 @@
-{"name":"Cảnh báo camera","short_name":"Camera","start_url":"./","display":"standalone","background_color":"#111111","theme_color":"#111111","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"M-camera cảnh báo","short_name":"M-camera","start_url":"./","display":"standalone","background_color":"#0b0a08","theme_color":"#0b0a08","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}

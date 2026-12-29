@@ -2,7 +2,7 @@
 <html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cảnh báo camera</title>
+<title>M-camera cảnh báo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
@@ -17,7 +17,16 @@ box-sizing:border-box;background:#333;color:#fff;display:block}
 button.main{background:#2563eb}
 li{display:flex;gap:8px;align-items:center;text-align:left;margin:6px 0}li span{flex:1}li button{width:auto}
 ul{padding:0}
+/* tông vàng gold */
+body{background:#0b0a08;color:#f6e7b4}
+h1{margin:4px 0 12px;font-size:22px;letter-spacing:1px;color:#e5c158}
+h3{color:#e5c158}
+#speed{color:#e5c158}
+#alert{background:#17140d;border:1px solid #8a6d1f}
+button,select,label.btn{background:#17140d;color:#f6e7b4;border:1px solid #8a6d1f}
+button.main{background:linear-gradient(135deg,#f6e27a,#d4af37 55%,#a67c00);color:#1a1405;font-weight:700;border:0}
 </style></head><body>
+<h1>M-camera cảnh báo</h1>
 <div id="speed">--</div><div>km/h</div>
 <div id="alert">Bấm "Bắt đầu" trước khi chạy</div>
 <button class="main" id="start">Bắt đầu</button>

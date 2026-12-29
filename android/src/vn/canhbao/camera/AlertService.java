@@ -59,7 +59,7 @@ public class AlertService extends Service implements LocationListener {
         new Intent(this, AlertService.class).setAction("stop"), PendingIntent.FLAG_IMMUTABLE);
     Notification n = new Notification.Builder(this, "run")
         .setSmallIcon(android.R.drawable.ic_menu_mylocation)
-        .setContentTitle("Cảnh báo camera đang chạy").setContentIntent(open).setOngoing(true)
+        .setContentTitle("M-camera cảnh báo đang chạy").setContentIntent(open).setOngoing(true)
         .addAction(new Notification.Action.Builder(null, "Dừng", stop).build()).build();
     try {
       if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);

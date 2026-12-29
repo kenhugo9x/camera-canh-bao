@@ -2,7 +2,7 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths: ['android/**', 'app.js', 'core.js', 'index.html', '.github/workflows/apk.yml']
+    paths: ['android/**', 'icon.png', 'app.js', 'core.js', 'index.html', '.github/workflows/apk.yml']
 permissions:
   contents: write
 jobs:
