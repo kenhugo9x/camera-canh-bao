@@ -44,19 +44,20 @@ function update({ coords, timestamp }) {
   if (!prev || moved > 8) prev = now;
   pos = now;
   $('speed').textContent = Math.round(speed);
-  const hit = nextPoint(pos, heading, points, 500);
+  const hit = nextGroup(pos, heading, points, 500);
   if (!hit) return show(points.length ? 'Không có camera đã lưu phía trước' : 'Chưa có điểm camera nào được lưu');
-  const over = hit.p.limit && speed > hit.p.limit;
+  const over = hit.limit && speed > hit.limit;
   const d = Math.round(hit.d / 10) * 10;
-  show(`${hit.p.type} còn ${d} m${hit.p.limit ? ' · giới hạn ' + hit.p.limit : ''}`, over ? 'over' : 'warn');
-  const last = warned.get(hit.p.id) || { t: 0, over: 0 };
+  show(`${hit.text} còn ${d} m${hit.limit ? ' · giới hạn ' + hit.limit : ''}`, over ? 'over' : 'warn');
+  const seen = hit.items.map(p => warned.get(p.id) || { t: 0, over: 0 });
+  const last = { t: Math.max(...seen.map(x => x.t)), over: Math.max(...seen.map(x => x.over)) };
   if (now.t - last.t > 60000) {
-    say(`${hit.p.type} phía trước ${d} mét.${hit.p.limit ? ' Giới hạn ' + hit.p.limit : ''}`);
+    say(`${hit.text} phía trước ${d} mét.${hit.limit ? ' Giới hạn ' + hit.limit : ''}`);
     last.t = now.t;
   } else if (over && now.t - last.over > 8000) {
     say('Bạn đang chạy quá tốc độ'); last.over = now.t;
   }
-  warned.set(hit.p.id, last);
+  hit.items.forEach(p => warned.set(p.id, { ...last }));
 }
 async function keepAwake() {
   try { await navigator.wakeLock?.request('screen'); } catch {}

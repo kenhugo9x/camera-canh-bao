@@ -26,4 +26,17 @@ function nextPoint(pos, heading, points, range) {
   }
   return best;
 }
-if (typeof module !== 'undefined') module.exports = { distance, bearing, angle, nextPoint };
+// Gộp các camera cùng chiều, cách điểm gần nhất dưới 50 m; gặp trước xếp trước
+function nextGroup(pos, heading, points, range) {
+  const first = nextPoint(pos, heading, points, range);
+  if (!first) return null;
+  const items = points
+    .filter(p => distance(first.p, p) <= 50 && nextPoint(pos, heading, [p], range + 50))
+    .sort((a, b) => distance(pos, a) - distance(pos, b));
+  const names = [...new Set(items.map(p => p.type.replace(/^Camera /, '')))];
+  const last = names.pop();
+  const text = 'Camera ' + (names.length ? names.join(', ') + ' và ' + last : last);
+  const limits = items.map(p => p.limit).filter(Boolean);
+  return { d: first.d, items, text, limit: limits.length ? Math.min(...limits) : 0 };
+}
+if (typeof module !== 'undefined') module.exports = { distance, bearing, angle, nextPoint, nextGroup };
