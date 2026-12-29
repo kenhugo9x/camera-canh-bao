@@ -1,0 +1,19 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'app.js', 'core.js', 'index.html', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android/build.sh 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          mkdir /tmp/o && cp build.log /tmp/o/ && { cp android/out/unsigned.apk /tmp/o/ || true; }
+          cd /tmp/o && git init -q && git checkout -qb apk-build && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" apk-build
